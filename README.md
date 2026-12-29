@@ -48,10 +48,12 @@ cd frontend && cp .env.example .env && npm install && npm run dev
 Camera QR scanning requires **HTTPS**, and this repository is preconfigured to run both frontend and backend on **one free HTTPS subdomain**:
 
 ### 1. Render (Recommended — Free `.onrender.com` domain)
-1. Push this `equipment-pass-tracker` folder to a GitHub repository.
-2. Sign in at [render.com](https://render.com) → **New** → **Blueprint**.
-3. Connect the repository — Render detects `render.yaml` automatically, builds the frontend + backend, generates `JWT_SECRET`, and deploys to `https://<your-service>.onrender.com`.
-4. (Set `SEED_DEMO=false` in the Render dashboard once you want to remove demo login pills.)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ssgouda89-tech/equipment-pass-tracker)
+
+1. Click **Deploy to Render** above (or sign in at [render.com](https://render.com) → **New** → **Blueprint** and pick `ssgouda89-tech/equipment-pass-tracker`).
+2. Render detects `render.yaml` automatically, pins Node 22, builds the frontend + backend, generates `JWT_SECRET`, and deploys to `https://<your-service>.onrender.com`.
+3. (Set `SEED_DEMO=false` in the Render dashboard once you want to remove demo login pills.)
 
 ### 2. Koyeb / Railway / Fly.io (Free subdomain via `Dockerfile`)
 - Connect the same GitHub repository; the included `Dockerfile` builds `frontend/dist` and serves the complete full-stack app on port `4000` with health check `/api/health`.
